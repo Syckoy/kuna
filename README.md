@@ -29,8 +29,11 @@ Les stats viennent de l'API publique [Apex Legends Status](https://apexlegendsap
 
 ## Installation
 
-1. Télécharge la dernière version dans l'onglet [**Releases**](../../releases) (Windows, macOS ou Linux).
-2. Décompresse et lance `kuna`. C'est tout.
+1. Télécharge la dernière version dans l'onglet [**Releases**](../../releases) : `kuna-windows-x64.exe` pour Windows
+   (ou l'archive macOS / Linux).
+2. Lance-le. Sous Windows, Kuna propose de **s'installer sur ton PC** : il se range dans `AppData\Local\Programs\Kuna`
+   (sans droits administrateur), crée un raccourci sur le bureau et dans le menu Démarrer, et apparaît dans
+   Paramètres → Applications pour le désinstaller. Tu peux aussi refuser et le lancer directement depuis le fichier.
 
 > Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » parce que l'exe n'est pas signé :
 > clique sur *Informations complémentaires* → *Exécuter quand même*.
