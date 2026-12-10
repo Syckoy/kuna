@@ -18,12 +18,14 @@ Quatre catégories, dans le menu flottant à gauche :
 | **Accueil** | Ta carte de profil Apex (pseudo, icône de ta légende, rang, RP de la session), les nouveautés de Kuna avec une alerte quand une mise à jour sort, et l'accès rapide aux outils. |
 | **OBS** | Deux overlays pour ton stream, en sources « Navigateur » à fond transparent. **Rang** : ton rang, tes RP et ceux de la session, mis à jour tout seuls. **Clavier et souris** : tes touches, tes clics, ta molette et ta souris en direct, 9 thèmes (Classique, Kawaii, Chat, Gothic, iPhone, Apex, Valorant, Minecraft, Néon) ou ton propre thème (couleur, touches placées librement, souris dessinée, images et GIF), 6 traînées et l'effet **Super Glide**. Tout se règle dans Kuna, avec un aperçu en direct. |
 | **Apex** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. **Graphismes** : un éditeur en trois colonnes (catégories, réglages, détails) avec un aperçu avant/après pour chaque option : FOV jusqu'à 120, résolution étirée, budget de textures, filtrage, ombres, effets, mode d'affichage, préréglages Compétitif / Équilibré / Qualité. Kuna modifie seulement les fichiers de réglages du jeu (jamais pendant une partie), garde une sauvegarde avant chaque changement et peut tout remettre d'origine. **ÉclatPlus** : des couleurs plus vives (Éclat numérique NVIDIA ou Saturation AMD) sur l'écran de ton choix, jusqu'à 200 avec l'éclat extra. |
-| **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. |
+| **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. **Sons de clavier** : un son de vrai clavier à chaque appui (12 claviers au choix), **jamais quand la touche reste enfoncée**. **Sons de souris** : un son à chaque clic (5 souris au choix), jamais quand le bouton reste enfoncé, avec en option le relâchement et la molette. |
+
+**En arrière-plan** : fermer la fenêtre garde Kuna près de l'horloge (clic sur l'icône pour le rouvrir, clic droit pour le quitter). Les sons, les overlays OBS et ÉclatPlus continuent ; Kuna arrête de dessiner et met en pause le suivi du rang tant que tu ne le regardes pas.
 
 ### 100 % sans risque pour l'anti-triche
 Kuna **ne touche jamais au jeu** : pas de lecture mémoire, pas d'injection, pas de macro, pas d'overlay dans le jeu.
 L'overlay clavier lit tes touches et ta souris de façon passive (Raw Input de Windows, comme les overlays d'entrées connus) :
-rien n'est bloqué, envoyé au jeu ni enregistré, et la lecture ne tourne que pendant que l'overlay clavier est activé.
+rien n'est bloqué, envoyé au jeu ni enregistré, et la lecture ne tourne que pendant que l'overlay clavier ou les sons de clavier et de souris sont activés.
 ÉclatPlus utilise le réglage du pilote de ta carte graphique, le même que le panneau NVIDIA ou AMD : rien n'entre dans le jeu.
 Les stats viennent de l'API publique [Apex Legends Status](https://apexlegendsapi.com). Les clips sont de simples fichiers sur ton disque.
 
@@ -91,6 +93,7 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
 - Ta clé API et ton pseudo restent sur ton PC (`%LOCALAPPDATA%\kuna`, dans le dossier AppData\Local de ta session Windows) et ne sont envoyés qu'à l'API Apex Legends Status.
 - Les overlays n'écoutent que sur `127.0.0.1` : personne d'autre sur le réseau ne peut y accéder.
 - L'overlay clavier n'enregistre aucune touche : elles partent seulement vers OBS sur ton PC et l'aperçu de Kuna.
+- Sons de clavier et de souris : Kuna joue seulement le son, tes touches et tes clics ne sont ni enregistrés ni envoyés.
 - Au démarrage, Kuna demande à GitHub le numéro de la dernière version (aucune donnée envoyée). Sous Windows, s'il y en a une nouvelle,
   il télécharge le nouvel exe depuis la page des versions, vérifie son empreinte SHA-256 et remplace l'ancien : elle sert au
   prochain lancement. Désactivable dans Réglages → À propos.
