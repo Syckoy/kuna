@@ -17,13 +17,14 @@ Quatre catégories, dans le menu flottant à gauche :
 |---|---|
 | **Accueil** | Ta carte de profil Apex (pseudo, icône de ta légende, rang, RP de la session), les nouveautés de Kuna avec une alerte quand une mise à jour sort, et l'accès rapide aux outils. |
 | **OBS** | Deux overlays pour ton stream, en sources « Navigateur » à fond transparent. **Rang** : ton rang, tes RP et ceux de la session, mis à jour tout seuls. **Clavier et souris** : tes touches, tes clics, ta molette et ta souris en direct, 9 thèmes (Classique, Kawaii, Chat, Gothic, iPhone, Apex, Valorant, Minecraft, Néon) ou ton propre thème (couleur, touches placées librement, souris dessinée, images et GIF), 6 traînées et l'effet **Super Glide**. Tout se règle dans Kuna, avec un aperçu en direct. |
-| **Apex** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. **Graphismes** : FOV jusqu'à 120, résolution étirée, ombres et effets, préréglages Compétitif / Équilibré / Qualité. Kuna modifie seulement les fichiers de réglages du jeu (jamais pendant une partie), garde une sauvegarde avant chaque changement et peut tout remettre d'origine. |
+| **Apex** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. **Graphismes** : un éditeur en trois colonnes (catégories, réglages, détails) avec un aperçu avant/après pour chaque option : FOV jusqu'à 120, résolution étirée, budget de textures, filtrage, ombres, effets, mode d'affichage, préréglages Compétitif / Équilibré / Qualité. Kuna modifie seulement les fichiers de réglages du jeu (jamais pendant une partie), garde une sauvegarde avant chaque changement et peut tout remettre d'origine. **ÉclatPlus** : des couleurs plus vives (Éclat numérique NVIDIA ou Saturation AMD) sur l'écran de ton choix, jusqu'à 200 avec l'éclat extra. |
 | **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. |
 
 ### 100 % sans risque pour l'anti-triche
 Kuna **ne touche jamais au jeu** : pas de lecture mémoire, pas d'injection, pas de macro, pas d'overlay dans le jeu.
 L'overlay clavier lit tes touches et ta souris de façon passive (Raw Input de Windows, comme les overlays d'entrées connus) :
 rien n'est bloqué, envoyé au jeu ni enregistré, et la lecture ne tourne que pendant que l'overlay clavier est activé.
+ÉclatPlus utilise le réglage du pilote de ta carte graphique, le même que le panneau NVIDIA ou AMD : rien n'entre dans le jeu.
 Les stats viennent de l'API publique [Apex Legends Status](https://apexlegendsapi.com). Les clips sont de simples fichiers sur ton disque.
 
 ## Installation
