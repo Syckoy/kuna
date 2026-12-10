@@ -1,25 +1,29 @@
 # Kuna
 
 **Boîte à outils gratuite et ultra légère pour les joueurs d'Apex Legends et les créateurs de contenu.**
-Écrite en Rust : un seul petit `.exe` (~6 Mo), **0 % de CPU au repos**, aucune installation, aucun compte, aucune pub.
+Écrite en Rust : un seul petit `.exe` (~10 Mo), **0 % de CPU au repos**, aucune installation, aucun compte, aucune pub.
 
-> 🇬🇧 *Free and lightweight toolkit for Apex Legends players and content creators: OBS rank overlay,
-> session/RP tracker, clip manager (rename, duplicates, 9:16 export) and sensitivity converter. Single ~6 MB executable, 0 % CPU when idle.*
+> 🇬🇧 *Free and lightweight toolkit for Apex Legends players and content creators: OBS rank overlay and keyboard/mouse
+> overlay (drag-and-drop into OBS), session/RP tracker, graphics settings, clip manager (rename, duplicates, 9:16 export)
+> and sensitivity converter. Single ~10 MB executable that updates itself, 0 % CPU when idle.*
 
 ![Kuna : accueil](captures/accueil.png)
 
 ## Fonctions
 
+Quatre catégories, dans le menu flottant à gauche :
+
 | Catégorie | Ce que ça fait |
 |---|---|
-| **Accueil** | Ton rang et ta session en un coup d'œil, l'accès rapide aux outils et une liste « Bien démarrer ». |
-| **Stats & session** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. |
-| **Overlay OBS** | Une source « Navigateur » à fond transparent pour ton stream : rang, RP et RP de la session, mise à jour toute seule. |
-| **Clips** | Trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** exacts et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. |
-| **Sensibilité** | Convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), calcule le cm/360 et l'eDPI, garde la même visée en changeant de DPI. |
+| **Accueil** | Ta carte de profil Apex (pseudo, icône de ta légende, rang, RP de la session), les nouveautés de Kuna avec une alerte quand une mise à jour sort, et l'accès rapide aux outils. |
+| **OBS** | Deux overlays pour ton stream, en sources « Navigateur » à fond transparent. **Rang** : ton rang, tes RP et ceux de la session, mis à jour tout seuls. **Clavier et souris** : tes touches, tes clics, ta molette et ta souris en direct, 9 thèmes (Classique, Kawaii, Chat, Gothic, iPhone, Apex, Valorant, Minecraft, Néon) ou ton propre thème (couleur, touches placées librement, souris dessinée, images et GIF), 6 traînées et l'effet **Super Glide**. Tout se règle dans Kuna, avec un aperçu en direct. |
+| **Apex** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. **Graphismes** : FOV jusqu'à 120, résolution étirée, ombres et effets, préréglages Compétitif / Équilibré / Qualité. Kuna modifie seulement les fichiers de réglages du jeu (jamais pendant une partie), garde une sauvegarde avant chaque changement et peut tout remettre d'origine. |
+| **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. |
 
 ### 100 % sans risque pour l'anti-triche
 Kuna **ne touche jamais au jeu** : pas de lecture mémoire, pas d'injection, pas de macro, pas d'overlay dans le jeu.
+L'overlay clavier lit tes touches et ta souris de façon passive (Raw Input de Windows, comme les overlays d'entrées connus) :
+rien n'est bloqué, envoyé au jeu ni enregistré, et la lecture ne tourne que pendant que l'overlay clavier est activé.
 Les stats viennent de l'API publique [Apex Legends Status](https://apexlegendsapi.com). Les clips sont de simples fichiers sur ton disque.
 
 ## Installation
@@ -31,14 +35,29 @@ Les stats viennent de l'API publique [Apex Legends Status](https://apexlegendsap
 > clique sur *Informations complémentaires* → *Exécuter quand même*.
 
 ### Première configuration (stats + overlay)
+Au premier lancement, un **guide de démarrage** t'accompagne pas à pas : pseudo, création de la clé API gratuite
+(textes à copier, liaison Discord, test de la clé), overlay OBS et dossier de clips. Tu peux le relancer à tout
+moment dans Réglages → Recommencer, ou tout réinitialiser si quelque chose a bugué.
+
+En résumé :
 1. Crée une clé API gratuite sur **[portal.apexlegendsapi.com](https://portal.apexlegendsapi.com/)**.
 2. Dans **Réglages** (dernière icône du menu à gauche), colle ta clé, ton pseudo EA / PSN / Xbox et ta plateforme.
-3. **Accueil** ou **Stats & session** → *Démarrer le suivi*.
+3. **Accueil** ou **Apex** → *Démarrer le suivi*.
 
 ### Ajouter l'overlay dans OBS / Streamlabs
-1. **Overlay OBS** → *Activer l'overlay*.
-2. Dans OBS : *Sources* → **+** → *Navigateur* → colle l'adresse affichée (par défaut `http://127.0.0.1:7878/`), largeur 480, hauteur 120.
-3. Options d'URL : `?compact=1` (une ligne), `?scale=1.5` (plus grand), `?hide_delta=1` (cache les RP de la session).
+1. **OBS** → *Rang et RP* : l'aperçu montre exactement ce qu'OBS affichera.
+2. Attrape la tuile **Glisse-moi dans OBS** (ou *compacte*, ou *plus grande*) et lâche-la sur la fenêtre d'OBS :
+   la source Navigateur est créée toute seule, à la bonne taille, et l'overlay se lancera avec Kuna.
+3. Streamlabs ou autre : *Copier l'adresse* (par défaut `http://127.0.0.1:7878/`), largeur 480, hauteur 120.
+   Options d'URL : `?compact=1` (sans le pseudo), `?scale=1.5` (plus grand), `?hide_delta=1` (cache les RP de la session).
+
+### Ajouter l'overlay clavier
+1. **OBS** → *Clavier et souris* : l'aperçu (autocollants et GIF animés compris) réagit à tes touches.
+2. Attrape la tuile **Glisse-moi dans OBS** et lâche-la sur la fenêtre d'OBS : la source est créée toute seule.
+3. Streamlabs ou autre : *Copier l'adresse* (`http://127.0.0.1:7689/`, largeur 700, hauteur 340, `?scale=1.5` pour plus grand).
+   TikTok Live Studio : *Fenêtre fond vert* ouvre une petite fenêtre à capturer.
+4. Tu utilisais l'ancien *Overlay Keyboard* (`bridge.exe`) ? *Réglages* → *Reprendre mon ancien overlay* : Kuna reprend tes réglages,
+   tes thèmes et tes images. Même port qu'avant : tes sources OBS restent bonnes (ferme l'ancienne fenêtre noire).
 
 ### Export vertical (TikTok / Shorts)
 Utilise [ffmpeg](https://ffmpeg.org/download.html) (gratuit) s'il est installé. Sous Windows : `winget install Gyan.FFmpeg`.
@@ -54,7 +73,8 @@ couleur d'accent au choix (bleu, orange, rouge, vert) dans Réglages → Apparen
 - **Windows 10, macOS, Linux** (ou au choix) : un fond gris flouté calculé **une seule fois** au démarrage par le processeur
   (quelques millisecondes), puis simplement affiché comme une image.
 
-Aucune image ni police n'est embarquée : les icônes sont dessinées en vectoriel et l'appli utilise Segoe UI, déjà présente sur Windows.
+Les icônes sont dessinées en vectoriel et l'appli utilise Segoe UI, déjà présente sur Windows. Seuls les autocollants
+des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqués.
 
 ## Pourquoi c'est léger
 - **Rust** compilé en natif, pas de navigateur embarqué (pas d'Electron).
@@ -63,9 +83,14 @@ Aucune image ni police n'est embarquée : les icônes sont dessinées en vectori
 - La RAM affichée (70 à 140 Mo sous Windows selon la carte graphique) vient surtout du pilote graphique OpenGL ; l'appli elle-même en utilise une petite partie.
 
 ## Vie privée
-- Aucune télémétrie, aucun compte.
-- Ta clé API et ton pseudo restent sur ton PC (`%APPDATA%\kuna\settings.json`) et ne sont envoyés qu'à l'API Apex Legends Status.
-- L'overlay n'écoute que sur `127.0.0.1` : personne d'autre sur le réseau ne peut y accéder.
+- Aucune télémétrie, aucun compte. La réponse à « Où nous as-tu connus ? » reste sur ton PC.
+- Ta clé API et ton pseudo restent sur ton PC (`%LOCALAPPDATA%\kuna`, dans le dossier AppData\Local de ta session Windows) et ne sont envoyés qu'à l'API Apex Legends Status.
+- Les overlays n'écoutent que sur `127.0.0.1` : personne d'autre sur le réseau ne peut y accéder.
+- L'overlay clavier n'enregistre aucune touche : elles partent seulement vers OBS sur ton PC et l'aperçu de Kuna.
+- Au démarrage, Kuna demande à GitHub le numéro de la dernière version (aucune donnée envoyée). Sous Windows, s'il y en a une nouvelle,
+  il télécharge le nouvel exe depuis la page des versions, vérifie son empreinte SHA-256 et remplace l'ancien : elle sert au
+  prochain lancement. Désactivable dans Réglages → À propos.
+- L'icône de ta légende est téléchargée depuis l'API Apex Legends Status.
 
 ## Un bug, une idée ?
 Ouvre une [*issue*](../../issues) : rapports de bug et idées sont les bienvenus.
