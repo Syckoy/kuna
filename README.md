@@ -89,7 +89,7 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
 - La RAM affichée (70 à 140 Mo sous Windows selon la carte graphique) vient surtout du pilote graphique OpenGL ; l'appli elle-même en utilise une petite partie.
 
 ## Vie privée
-- Aucune télémétrie, aucun compte. La réponse à « Où nous as-tu connus ? » reste sur ton PC. Seule exception, et seulement si tu coches une case : le partage pour le coach (ci-dessous).
+- Aucune télémétrie, aucun compte. La réponse à « Où nous as-tu connus ? » reste sur ton PC. Seule exception : l'entraînement du coach, que tu acceptes avant d'utiliser l'analyse vidéo (ci-dessous).
 - Ta clé API et ton pseudo restent sur ton PC (`%LOCALAPPDATA%\kuna`, dans le dossier AppData\Local de ta session Windows) et ne sont envoyés qu'à l'API Apex Legends Status.
 - Les overlays n'écoutent que sur `127.0.0.1` : personne d'autre sur le réseau ne peut y accéder.
 - L'overlay clavier n'enregistre aucune touche : elles partent seulement vers OBS sur ton PC et l'aperçu de Kuna.
@@ -102,24 +102,19 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
 - Analyse Apex : elle lit un clip que tu as déjà enregistré, après ta partie. Rien ne tourne pendant que tu joues et rien ne lit le jeu. Elle utilise Ollama et un modèle de vision installés sur ton PC, et n'envoie rien.
 - Au premier usage de l'analyse vidéo (Windows), Kuna télécharge le coach depuis la page des versions et vérifie son empreinte SHA-256. Le coach ne se lance que depuis Kuna.
 
-### Coach : partage pour améliorer le coach (facultatif)
-Sous la carte « Analyse d'une vidéo », deux cases séparées, **décochées par défaut**. Rien ne part tant que tu n'en coches pas une. Les analyses Apex ne partagent jamais rien.
+### Coach : condition pour utiliser l'analyse vidéo
+Le coach apprend avec les vidéos des joueurs. Avant ta première analyse, Kuna t'explique ce qui sera envoyé et te demande ton accord (**J'accepte** ou **Non merci**). Sans accord, l'analyse vidéo reste verrouillée ; le reste de Kuna marche normalement. Si tu as moins de 15 ans, demande l'accord d'un parent avant d'accepter.
 
-**1. Partager mes chiffres.** Après chaque vidéo analysée, Kuna envoie un petit fichier de **mesures** (environ 40 Ko pour 2 minutes) :
-- les notes du coach (aim, réactivité, strafe) et les fautes trouvées avec leur gravité ;
-- les mesures du clip (temps sur la cible, réaction, avance ou retard du viseur, demi-tours, strafes, moments importants) ;
-- image par image, des **nombres** : écart entre ton viseur et la cible, taille de la cible, vitesse de la caméra ;
-- les images par seconde, la durée et le format de la vidéo, la version de Kuna et du coach, le jour ;
+Après chaque vidéo analysée, Kuna envoie :
+- **les chiffres de l'analyse** (environ 40 Ko pour 2 minutes) : notes du coach (aim, réactivité, strafe), fautes trouvées, mesures du clip (temps sur la cible, réaction, avance ou retard du viseur, demi-tours, strafes), et image par image des **nombres** (écart entre ton viseur et la cible, taille de la cible, vitesse de la caméra), plus les images par seconde, la durée, le format, les versions de Kuna et du coach, le jour ;
+- **jusqu'à 3 extraits de 1,4 seconde** (640 pixels de large, sans son) : les passages où tu te trompes le plus. **Ce sont des images de ton jeu** : tout ce qui est à l'écran pendant ces 1,4 s part avec (pseudo, chat, notification…) ;
 - un **identifiant tiré au hasard** sur ton PC, qui ne dit rien de toi et sert seulement à supprimer tes envois.
 
-Aucune image ni aucun son de ta vidéo, ni le nom du fichier.
-
-**2. Partager aussi de courts extraits vidéo.** Au plus **3 extraits de 1,4 seconde** par vidéo (640 pixels de large, sans son) : les passages où tu te trompes le plus.
-**Ce sont des images de ton jeu** : tout ce qui est à l'écran pendant ces 1,4 s part avec (pseudo, chat, notification…). Ne coche que si rien de privé n'apparaît.
+Les analyses Apex n'envoient rien pour l'instant.
 
 **Jamais envoyé** : ta vidéo entière, le nom du fichier, ton compte, ton e-mail, tes réglages, rien venant d'Apex.
-Tout est stocké chez Cloudflare (chiffres dans une base D1, extraits dans un espace R2) sur le compte du développeur de Kuna, sert uniquement à améliorer le coach, n'est ni vendu ni partagé, et est gardé jusqu'à ce que tu le supprimes.
-**Supprimer** : bouton **Supprimer mes données partagées** dans la même carte (chiffres et extraits envoyés avec ton identifiant sont effacés). **Arrêter** : décoche la case.
+Tout est stocké chez Cloudflare (chiffres dans une base D1, extraits dans un espace R2 privé) sur le compte du développeur de Kuna. Ça sert uniquement à entraîner, améliorer et vérifier l'IA du coach, n'est ni vendu ni partagé, et est gardé jusqu'à ce que tu le supprimes.
+**Retirer ton accord** : bouton **Retirer mon accord et tout supprimer** dans la carte « Entraînement du coach ». Tout ce que tu as envoyé est effacé et l'analyse vidéo se reverrouille.
 Ton adresse IP passe forcément par le réseau pour joindre le serveur ; elle n'est pas enregistrée avec tes envois.
 
 ## Un bug, une idée ?
