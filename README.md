@@ -99,7 +99,7 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
   prochain lancement. Désactivable dans Réglages → À propos.
 - L'icône de ta légende est téléchargée depuis l'API Apex Legends Status.
 - Coach : l'analyse de tes vidéos et de tes flicks se fait sur ton PC. Ta vidéo entière n'est jamais envoyée.
-- Analyse Apex : elle lit un clip que tu as déjà enregistré, après ta partie. Rien ne tourne pendant que tu joues et rien ne lit le jeu. Elle utilise Ollama et un modèle de vision installés sur ton PC, et n'envoie rien.
+- Analyse Apex : elle lit un clip que tu as déjà enregistré, après ta partie. Rien ne tourne pendant que tu joues et rien ne lit le jeu. Elle utilise Ollama et un modèle de vision installés sur ton PC. Comme pour les autres jeux, ses chiffres et ses extraits partent pour entraîner le coach (ci-dessous).
 - Au premier usage de l'analyse vidéo (Windows), Kuna télécharge le coach depuis la page des versions et vérifie son empreinte SHA-256. Le coach ne se lance que depuis Kuna.
 
 ### Coach : condition pour utiliser l'analyse vidéo
@@ -110,9 +110,9 @@ Après chaque vidéo analysée, Kuna envoie :
 - **jusqu'à 3 extraits de 1,4 seconde** (640 pixels de large, sans son) : les passages où tu te trompes le plus. **Ce sont des images de ton jeu** : tout ce qui est à l'écran pendant ces 1,4 s part avec (pseudo, chat, notification…) ;
 - un **identifiant tiré au hasard** sur ton PC, qui ne dit rien de toi et sert seulement à supprimer tes envois.
 
-Les analyses Apex n'envoient rien pour l'instant.
+Pour Apex, les chiffres sont ceux de chaque tir (écart entre ton viseur et l'ennemi, mouvement) et les extraits sont pris autour de tes tirs les plus ratés, dans le clip que tu as enregistré.
 
-**Jamais envoyé** : ta vidéo entière, le nom du fichier, ton compte, ton e-mail, tes réglages, rien venant d'Apex.
+**Jamais envoyé** : ta vidéo entière, le nom du fichier, ton compte, ton e-mail, tes réglages. Kuna ne lit jamais le jeu.
 Tout est stocké chez Cloudflare (chiffres dans une base D1, extraits dans un espace R2 privé) sur le compte du développeur de Kuna. Ça sert uniquement à entraîner, améliorer et vérifier l'IA du coach, n'est ni vendu ni partagé, et est gardé jusqu'à ce que tu le supprimes.
 **Retirer ton accord** : bouton **Retirer mon accord et tout supprimer** dans la carte « Entraînement du coach ». Tout ce que tu as envoyé est effacé et l'analyse vidéo se reverrouille.
 Ton adresse IP passe forcément par le réseau pour joindre le serveur ; elle n'est pas enregistrée avec tes envois.
