@@ -18,7 +18,7 @@ Quatre catégories, dans le menu flottant à gauche :
 | **Accueil** | Ta carte de profil Apex (pseudo, icône de ta légende, rang, RP de la session), les nouveautés de Kuna avec une alerte quand une mise à jour sort, et l'accès rapide aux outils. |
 | **OBS** | Deux overlays pour ton stream, en sources « Navigateur » à fond transparent. **Rang** : ton rang, tes RP et ceux de la session, mis à jour tout seuls. **Clavier et souris** : tes touches, tes clics, ta molette et ta souris en direct, 9 thèmes (Classique, Kawaii, Chat, Gothic, iPhone, Apex, Valorant, Minecraft, Néon) ou ton propre thème (couleur, touches placées librement, souris dessinée, images et GIF), 6 traînées et l'effet **Super Glide**. Tout se règle dans Kuna, avec un aperçu en direct. |
 | **Apex** | Ton rang, tes RP, ton niveau, le **gain/perte de RP de la session** en direct, un graphique et un bilan jour par jour. **Graphismes** : un éditeur en trois colonnes (catégories, réglages, détails) avec un aperçu avant/après pour chaque option : FOV jusqu'à 120, résolution étirée, budget de textures, filtrage, ombres, effets, mode d'affichage, préréglages Compétitif / Équilibré / Qualité. Kuna modifie seulement les fichiers de réglages du jeu (jamais pendant une partie), garde une sauvegarde avant chaque changement et peut tout remettre d'origine. **ÉclatPlus** : des couleurs plus vives (Éclat numérique NVIDIA ou Saturation AMD) sur l'écran de ton choix, jusqu'à 200 avec l'éclat extra. |
-| **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. **Sons de clavier** : un son de vrai clavier à chaque appui (12 claviers au choix), **jamais quand la touche reste enfoncée**. **Sons de souris** : un son à chaque clic (5 souris au choix), jamais quand le bouton reste enfoncé, avec en option le relâchement et la molette. **Coach** : ta séance d'entraînement du jour (KovaaK's, Quake Live, Apex) avec des boutons pour ouvrir chaque exercice, l'analyse de tes erreurs (overflick, underflick, hésitation, fatigue…) suivie sur 14 jours, et l'analyse d'une **vidéo KovaaK's** que tu glisses dans Kuna. |
+| **Boîte à outils** | **Clips** : trie tes clips (ShadowPlay, OBS, Medal…) en sessions, **renomme en masse** (annulable), trouve les **doublons** et **exporte en vertical 9:16** pour TikTok / Shorts / Reels. **Sensibilité** : convertit ta sensi depuis Valorant, CS2, Overwatch 2, CoD… vers Apex (et inversement), avec le cm/360 et l'eDPI. **Sons de clavier** : un son de vrai clavier à chaque appui (12 claviers au choix), **jamais quand la touche reste enfoncée**. **Sons de souris** : un son à chaque clic (5 souris au choix), jamais quand le bouton reste enfoncé, avec en option le relâchement et la molette. **Coach** : ta séance d'entraînement du jour (KovaaK's, Quake Live, Apex) avec des boutons pour ouvrir chaque exercice, l'analyse de tes erreurs (overflick, underflick, hésitation, fatigue…) suivie sur 14 jours, et l'analyse d'une **vidéo KovaaK's ou Quake Live** que tu glisses dans Kuna : note de S à D, tes fautes avec leur preuve et un replay annoté. |
 
 **En arrière-plan** : fermer la fenêtre garde Kuna près de l'horloge (clic sur l'icône pour le rouvrir, clic droit pour le quitter). Les sons, les overlays OBS et ÉclatPlus continuent ; Kuna arrête de dessiner et met en pause le suivi du rang tant que tu ne le regardes pas.
 
@@ -89,7 +89,7 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
 - La RAM affichée (70 à 140 Mo sous Windows selon la carte graphique) vient surtout du pilote graphique OpenGL ; l'appli elle-même en utilise une petite partie.
 
 ## Vie privée
-- Aucune télémétrie, aucun compte. La réponse à « Où nous as-tu connus ? » reste sur ton PC. Seule exception, et seulement si tu la coches : le partage des moments du coach (ci-dessous).
+- Aucune télémétrie, aucun compte. La réponse à « Où nous as-tu connus ? » reste sur ton PC. Seule exception, et seulement si tu coches une case : le partage pour le coach (ci-dessous).
 - Ta clé API et ton pseudo restent sur ton PC (`%LOCALAPPDATA%\kuna`, dans le dossier AppData\Local de ta session Windows) et ne sont envoyés qu'à l'API Apex Legends Status.
 - Les overlays n'écoutent que sur `127.0.0.1` : personne d'autre sur le réseau ne peut y accéder.
 - L'overlay clavier n'enregistre aucune touche : elles partent seulement vers OBS sur ton PC et l'aperçu de Kuna.
@@ -98,18 +98,27 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
   il télécharge le nouvel exe depuis la page des versions, vérifie son empreinte SHA-256 et remplace l'ancien : elle sert au
   prochain lancement. Désactivable dans Réglages → À propos.
 - L'icône de ta légende est téléchargée depuis l'API Apex Legends Status.
-- Coach : l'analyse de tes vidéos et de tes flicks se fait sur ton PC. Les vidéos ne sont jamais envoyées. L'analyse vidéo ne fonctionne que pour KovaaK's, jamais dans Apex.
+- Coach : l'analyse de tes vidéos et de tes flicks se fait sur ton PC. Ta vidéo entière n'est jamais envoyée. L'analyse vidéo est faite pour KovaaK's et Quake Live, jamais pour Apex.
+- Au premier usage de l'analyse vidéo (Windows), Kuna télécharge le coach depuis la page des versions et vérifie son empreinte SHA-256.
 
-### Coach : partage des moments (facultatif)
-Dans la page Coach, la carte « Analyse d'une vidéo » propose la case **Partager mes moments pour améliorer le coach**, **décochée par défaut**.
-Si tu la coches, Kuna envoie après chaque vidéo analysée un petit fichier de **chiffres** qui sert uniquement à entraîner l'IA du coach :
-- pour chaque cible : distance de départ, temps de réaction, temps pour l'atteindre, dépassement, nombre de gestes, temps passé dessus et verdict (propre, trop long, trop court, pas atteinte) ;
-- la durée de la vidéo, ses images par seconde, sa résolution et la part du temps où une cible est visible ;
-- la version de Kuna, le jour, et un **identifiant tiré au hasard** sur ton PC, qui ne dit rien de toi et sert seulement à supprimer tes envois.
+### Coach : partage pour améliorer le coach (facultatif)
+Sous la carte « Analyse d'une vidéo », deux cases séparées, **décochées par défaut**. Rien ne part tant que tu n'en coches pas une.
 
-**Jamais envoyé** : ta vidéo ou ses images, le nom du fichier, ton pseudo, ton compte, ton e-mail, tes réglages, rien venant d'Apex ou d'un autre jeu.
-Les chiffres sont stockés chez Cloudflare (base D1) sur le compte du développeur de Kuna, ne sont ni vendus ni partagés, et sont gardés jusqu'à ce que tu les supprimes.
-**Supprimer** : bouton **Supprimer mes données partagées** dans la même carte (tout ce qui a été envoyé avec ton identifiant est effacé). **Arrêter** : décoche la case.
+**1. Partager mes chiffres.** Après chaque vidéo analysée, Kuna envoie un petit fichier de **mesures** (environ 40 Ko pour 2 minutes) :
+- les notes du coach (aim, réactivité, strafe) et les fautes trouvées avec leur gravité ;
+- les mesures du clip (temps sur la cible, réaction, avance ou retard du viseur, demi-tours, strafes, moments importants) ;
+- image par image, des **nombres** : écart entre ton viseur et la cible, taille de la cible, vitesse de la caméra ;
+- les images par seconde, la durée et le format de la vidéo, la version de Kuna et du coach, le jour ;
+- un **identifiant tiré au hasard** sur ton PC, qui ne dit rien de toi et sert seulement à supprimer tes envois.
+
+Aucune image ni aucun son de ta vidéo, ni le nom du fichier.
+
+**2. Partager aussi de courts extraits vidéo.** Au plus **3 extraits de 1,4 seconde** par vidéo (640 pixels de large, sans son) : les passages où tu te trompes le plus.
+**Ce sont des images de ton jeu** : tout ce qui est à l'écran pendant ces 1,4 s part avec (pseudo, chat, notification…). Ne coche que si rien de privé n'apparaît.
+
+**Jamais envoyé** : ta vidéo entière, le nom du fichier, ton compte, ton e-mail, tes réglages, rien venant d'Apex.
+Tout est stocké chez Cloudflare (chiffres dans une base D1, extraits dans un espace R2) sur le compte du développeur de Kuna, sert uniquement à améliorer le coach, n'est ni vendu ni partagé, et est gardé jusqu'à ce que tu le supprimes.
+**Supprimer** : bouton **Supprimer mes données partagées** dans la même carte (chiffres et extraits envoyés avec ton identifiant sont effacés). **Arrêter** : décoche la case.
 Ton adresse IP passe forcément par le réseau pour joindre le serveur ; elle n'est pas enregistrée avec tes envois.
 
 ## Un bug, une idée ?
