@@ -100,7 +100,7 @@ des thèmes de l'overlay clavier (Gothic, Minecraft, Chat, Kawaii) sont embarqu�
 - L'icône de ta légende est téléchargée depuis l'API Apex Legends Status.
 - Coach : l'analyse de tes vidéos et de tes flicks se fait sur ton PC. Ta vidéo entière n'est jamais envoyée.
 - Analyse Apex : elle lit un clip que tu as déjà enregistré, après ta partie. Rien ne tourne pendant que tu joues et rien ne lit le jeu. Elle utilise Ollama et un modèle de vision installés sur ton PC, et n'envoie rien.
-- Au premier usage de l'analyse vidéo (Windows), Kuna télécharge le coach depuis la page des versions et vérifie son empreinte SHA-256.
+- Au premier usage de l'analyse vidéo (Windows), Kuna télécharge le coach depuis la page des versions et vérifie son empreinte SHA-256. Le coach ne se lance que depuis Kuna.
 
 ### Coach : partage pour améliorer le coach (facultatif)
 Sous la carte « Analyse d'une vidéo », deux cases séparées, **décochées par défaut**. Rien ne part tant que tu n'en coches pas une. Les analyses Apex ne partagent jamais rien.
